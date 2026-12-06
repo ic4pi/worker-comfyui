@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPICAPI — Comedian. 6'3". Allegedly.</title>
+<meta name="description" content="CapiCapi. Stand-up comedian. Too many gimmicks. Book him before supplies run out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Monoton&family=IM+Fell+English:ital@0;1&family=VT323&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07040c; --ink2:#120a1c; --pink:#ff2bd6; --cyan:#00f0ff; --acid:#c6ff00;
+  --gold:#d9b45a; --bone:#f3ead7; --red:#ff3b3b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(ellipse at 20% 0%, #2a0b3a 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 30%, #062a33 0%, transparent 50%),
+    var(--ink);
+  color:var(--bone); font-family:"IM Fell English",Georgia,serif; font-size:19px; line-height:1.5;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+a{color:var(--cyan)}
+.neon-pink{color:#fff;text-shadow:0 0 4px var(--pink),0 0 12px var(--pink),0 0 28px var(--pink)}
+.neon-cyan{color:#fff;text-shadow:0 0 4px var(--cyan),0 0 12px var(--cyan),0 0 28px var(--cyan)}
+.flicker{animation:flicker 6s infinite}
+@keyframes flicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
+.wrap{max-width:1150px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
+.frame{
+  position:relative;border:2px solid var(--gold);outline:1px solid rgba(217,180,90,.35);outline-offset:6px;
+  padding:34px;background:linear-gradient(180deg,rgba(18,10,28,.92),rgba(7,4,12,.92));
+  box-shadow:0 0 30px rgba(255,43,214,.15),inset 0 0 40px rgba(0,240,255,.06);
+}
+.frame::before,.frame::after{content:"❦";position:absolute;color:var(--gold);font-size:28px;line-height:1}
+.frame::before{top:-18px;left:50%;transform:translateX(-50%);background:var(--ink);padding:0 10px}
+.frame::after{bottom:-18px;left:50%;transform:translateX(-50%) rotate(180deg);background:var(--ink);padding:0 10px}
+h2{font-family:"Pirata One",serif;font-weight:400;font-size:clamp(40px,6vw,68px);text-align:center;line-height:1;margin-bottom:10px}
+.sub{text-align:center;font-style:italic;color:#cbb;margin-bottom:34px}
+.btn{
+  display:inline-block;font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  border:3px solid var(--acid);color:var(--ink);background:var(--acid);cursor:pointer;text-decoration:none;
+  padding:16px 30px;font-size:20px;box-shadow:0 0 18px rgba(198,255,0,.55);transition:transform .1s;
+}
+.btn:hover{transform:scale(1.04) rotate(-1deg)}
+.btn.ghost{background:transparent;color:var(--acid)}
+.btn.huge{font-size:clamp(26px,4vw,44px);padding:22px 50px;border-width:4px}
+
+/* ---------- top countdown bar ---------- */
+#gimmick-bar{
+  position:sticky;top:0;z-index:50;background:repeating-linear-gradient(45deg,#ff2bd6 0 18px,#c41aa3 18px 36px);
+  color:#fff;font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 12px;font-size:16px;text-align:center;
+  border-bottom:2px solid var(--acid);
+}
+#gimmick-bar .clock{font-family:"VT323",monospace;font-size:30px;background:#000;color:var(--acid);padding:0 10px;line-height:1.1;min-width:92px}
+#gimmick-bar .stock{color:var(--acid)}
+#gimmick-bar.restock{background:#000;color:var(--acid)}
+
+/* ---------- hero ---------- */
+header{text-align:center;padding:60px 0 20px}
+.est{font-family:"Oswald";letter-spacing:6px;color:var(--gold);font-size:14px;text-transform:uppercase}
+.logo{font-family:"Monoton",cursive;font-size:clamp(54px,12vw,150px);line-height:1;margin:14px 0 4px;letter-spacing:4px}
+.tagline{font-style:italic;font-size:clamp(18px,2.4vw,26px);color:#e8dcc4}
+.tagline b{font-style:normal;color:var(--cyan)}
+
+.mug-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;margin-top:46px}
+.mugshot{position:relative;height:640px;background:#d9d9d4;border:10px solid #111;box-shadow:0 0 0 2px var(--gold),0 0 50px rgba(0,240,255,.25);overflow:hidden}
+.mugshot .lines{position:absolute;inset:0}
+.mugshot .line{position:absolute;left:84px;right:0;height:2px;background:#151515}
+.mugshot .line.minor{left:120px;height:1px;background:#555}
+.mugshot .lbl{position:absolute;left:10px;font-family:"Oswald";font-weight:700;color:#111;font-size:26px;transform:translateY(-50%)}
+.mugshot .line.claim{height:4px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.mugshot .lbl.claim{color:var(--pink);font-size:30px;text-shadow:0 0 6px rgba(255,43,214,.6)}
+.mugshot .claimtag{position:absolute;right:10px;font-family:"VT323";font-size:22px;background:var(--pink);color:#fff;padding:0 8px;transform:translateY(-120%)}
+#capi-photo{position:absolute;bottom:0;left:50%;transform:translateX(-42%);height:94%;max-width:78%;object-fit:contain;object-position:bottom;z-index:2;filter:contrast(1.05)}
+.placeholder{
+  position:absolute;bottom:0;left:50%;transform:translateX(-42%);width:56%;height:86%;z-index:2;
+  border:4px dashed #222;border-bottom:none;border-radius:46% 46% 0 0;background:rgba(0,0,0,.08);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#222;padding:20px;
+  font-family:"Oswald";text-transform:uppercase;font-size:18px;letter-spacing:1px
+}
+.placeholder big{font-family:"Pirata One";font-size:54px;text-transform:none;line-height:1}
+.placard{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-42%);z-index:3;background:#000;color:#fff;
+  font-family:"VT323",monospace;font-size:22px;line-height:1.05;padding:8px 16px;text-align:center;border:2px solid #fff;min-width:240px
+}
+.charges{font-size:20px;text-align:left}
+.charges li{margin:0 0 12px 22px}
+.charges h3{font-family:"Pirata One";font-weight:400;font-size:40px;color:var(--gold);margin-bottom:10px;line-height:1}
+
+/* ---------- cancelled flyer ---------- */
+.flyer{
+  max-width:560px;margin:0 auto;position:relative;transform:rotate(-2.5deg);
+  background:linear-gradient(160deg,#16052a,#000 60%,#04252d);border:3px solid var(--cyan);padding:40px 34px 34px;text-align:center;
+  box-shadow:0 0 40px rgba(0,240,255,.35), 14px 14px 0 rgba(255,43,214,.5);
+}
+.flyer .venue{font-family:"Oswald";letter-spacing:5px;color:var(--gold);text-transform:uppercase;font-size:15px}
+.flyer .head{font-family:"Monoton";font-size:clamp(40px,8vw,72px);line-height:1;margin:16px 0 8px}
+.flyer .show{font-family:"Pirata One";font-size:clamp(30px,5vw,46px);line-height:1.05}
+.flyer .meta{font-family:"Oswald";text-transform:uppercase;letter-spacing:2px;margin-top:18px;font-size:17px}
+.flyer .meta span{color:var(--acid)}
+.flyer .fine{font-size:13px;color:#aaa;margin-top:16px;font-style:italic}
+.stamp{
+  position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);
+  font-family:"Oswald";font-weight:700;font-size:clamp(54px,11vw,110px);color:var(--red);border:8px solid var(--red);
+  padding:0 22px;letter-spacing:6px;opacity:.88;mix-blend-mode:screen;text-shadow:0 0 18px rgba(255,59,59,.6);pointer-events:none
+}
+.cancel-note{text-align:center;margin-top:46px;font-size:20px}
+.cancel-note i{color:var(--pink)}
+
+/* ---------- merch ---------- */
+.merch{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.item{background:#0d0716;border:1px solid rgba(217,180,90,.5);padding:20px;display:flex;flex-direction:column;text-align:center}
+.garment{
+  position:relative;height:250px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 40%,rgba(255,43,214,.18),transparent 65%)
+}
+.shirt{
+  width:210px;height:220px;background:#111;position:relative;display:flex;align-items:center;justify-content:center;padding:58px 46px 20px;
+  clip-path:polygon(28% 0,40% 6%,60% 6%,72% 0,100% 16%,90% 38%,80% 33%,80% 100%,20% 100%,20% 33%,10% 38%,0 16%);
+}
+.shirt.white{background:#ece6d8;color:#111}
+.shirt.hood{clip-path:polygon(32% 0,68% 0,100% 24%,94% 62%,84% 56%,84% 100%,16% 100%,16% 56%,6% 62%,0 24%);width:230px;height:236px;padding:70px 48px 20px;background:#141414}
+.shirt.hood::before{content:"";position:absolute;top:0;left:32%;width:36%;height:22%;border-radius:0 0 50% 50%;background:#000;box-shadow:inset 0 -3px 0 #2a2a2a}
+.shirt .print{font-family:"Oswald";font-weight:700;font-size:15px;line-height:1.15;text-transform:uppercase;color:#fff;z-index:1}
+.shirt.white .print{color:#111}
+.shirt .print.script{font-family:"Pirata One";font-weight:400;text-transform:none;font-size:20px;color:var(--gold)}
+.item h4{font-family:"Pirata One";font-weight:400;font-size:28px;line-height:1.1;margin-bottom:6px}
+.item p{font-size:16px;color:#cbc0ad;flex:1;margin-bottom:12px}
+.price{font-family:"VT323";font-size:34px;color:var(--acid)}
+.price s{color:#777;font-size:22px;margin-right:8px}
+.buyrow{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.buyrow select{background:#000;color:var(--bone);border:1px solid var(--gold);font-family:"Oswald";padding:0 8px}
+.buyrow .btn{font-size:16px;padding:10px 16px}
+
+/* ---------- maison ---------- */
+.maison{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center}
+.maison svg{width:100%;height:auto;filter:drop-shadow(0 0 8px var(--cyan))}
+.maison h3{font-family:"Pirata One";font-weight:400;font-size:46px;color:var(--gold);line-height:1}
+.maison .motto{font-family:"Oswald";letter-spacing:4px;color:var(--pink);text-transform:uppercase;font-size:14px;margin:6px 0 14px}
+
+/* ---------- exhibits ---------- */
+.exhibits{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.exhibit{background:#000;border:2px solid var(--cyan);padding:14px;box-shadow:0 0 24px rgba(0,240,255,.2)}
+.exhibit video,.exhibit img{width:100%;display:block;max-height:560px;object-fit:cover;background:#111}
+.exhibit .cap{font-family:"VT323";font-size:22px;color:var(--acid);margin-top:10px;line-height:1.15}
+.exhibit .cap span{color:#bbb}
+
+/* ---------- facts ---------- */
+.facts{counter-reset:f;columns:2;column-gap:40px}
+.facts li{list-style:none;break-inside:avoid;margin-bottom:22px;padding-left:64px;position:relative;font-size:19px}
+.facts li::before{counter-increment:f;content:"Nº" counter(f);position:absolute;left:0;top:-4px;font-family:"Pirata One";font-size:30px;color:var(--pink);text-shadow:0 0 10px var(--pink)}
+
+/* ---------- book ---------- */
+.book{text-align:center}
+.book p{max-width:640px;margin:0 auto 30px;font-size:21px}
+footer{text-align:center;padding:40px 20px 60px;font-size:14px;color:#8a7f70;font-style:italic}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .frame{max-width:520px;width:100%}
+.modal h3{font-family:"Pirata One";font-weight:400;font-size:44px;text-align:center;color:var(--gold);line-height:1;margin-bottom:16px}
+.modal label{display:block;font-family:"Oswald";text-transform:uppercase;letter-spacing:1px;font-size:14px;margin:12px 0 4px;color:var(--cyan)}
+.modal input,.modal select,.modal textarea{width:100%;background:#000;color:var(--bone);border:1px solid var(--gold);padding:10px;font-family:"IM Fell English";font-size:17px}
+.modal .x{position:absolute;top:8px;right:14px;background:none;border:none;color:var(--pink);font-size:30px;cursor:pointer}
+.modal .btn{width:100%;margin-top:18px}
+
+/* ---------- toast ---------- */
+#toast{visibility:hidden;position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(150%);z-index:300;background:#000;border:2px solid var(--acid);color:var(--acid);
+  font-family:"VT323";font-size:24px;padding:10px 18px;transition:transform .3s;max-width:92vw;text-align:center}
+#toast.show{visibility:visible;transform:translateX(-50%) translateY(0)}
+
+/* ---------- the popup storm ---------- */
+#storm{position:fixed;inset:0;z-index:1000;pointer-events:auto}
+#storm.gone{display:none}
+.pop{
+  position:absolute;width:min(330px,80vw);background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;
+  box-shadow:3px 3px 0 #000;font-family:"VT323",monospace;color:#000;font-size:20px;line-height:1.1;
+  animation:popin .12s ease-out both
+}
+.pop .tb{background:linear-gradient(90deg,#7a007a,#ff2bd6);color:#fff;padding:3px 6px;display:flex;justify-content:space-between;align-items:center;font-size:18px}
+.pop .tb b{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #404040 #404040 #fff;width:20px;height:18px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.pop .bd{padding:12px 12px 10px;display:flex;gap:10px;align-items:flex-start}
+.pop .bd .ic{font-size:32px;line-height:1}
+.pop .bts{display:flex;gap:8px;justify-content:center;padding:0 0 10px}
+.pop .bts span{border:2px solid;border-color:#fff #404040 #404040 #fff;padding:1px 14px;background:#c0c0c0}
+@keyframes popin{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.pop.out{animation:popout .18s ease-in forwards}
+@keyframes popout{to{transform:scale(.1) rotate(25deg);opacity:0}}
+#allclear{
+  position:fixed;inset:0;z-index:1001;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(7,4,12,.94)
+}
+#allclear.open{display:flex}
+#allclear .frame{max-width:560px;text-align:center}
+#allclear .ok{font-family:"VT323";color:var(--acid);font-size:26px;margin-bottom:12px}
+#allclear h3{font-family:"Pirata One";font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1.05;margin-bottom:12px}
+#allclear p{color:#cbc0ad;margin-bottom:22px;font-style:italic}
+
+@media (max-width:820px){
+  .mug-grid,.exhibits,.maison{grid-template-columns:1fr}
+  .mugshot{height:520px}
+  .maison svg{max-width:220px;margin:0 auto;display:block}
+  .facts{columns:1}
+  .mugshot .lbl{font-size:20px}
+  .mugshot .line{left:62px}
+  .stamp{font-size:48px;border-width:5px;padding:0 12px}
+  .flyer{padding:30px 20px}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- =================== POPUP STORM =================== -->
+<div id="storm" aria-hidden="true"></div>
+<div id="allclear" role="dialog" aria-modal="true" aria-labelledby="ac-title">
+  <div class="frame">
+    <div class="ok">&gt; SCAN COMPLETE. 0 THREATS FOUND. 1 COMEDIAN FOUND.</div>
+    <h3 id="ac-title" class="neon-pink">Glad you're not visiting someplace you're not supposed to be visiting.</h3>
+    <p>This is a respectable website. There is a man in a wig at the bottom of it.</p>
+    <button class="btn" id="enter">Enter (respectfully)</button>
+  </div>
+</div>
+
+<!-- =================== GIMMICK COUNTDOWN =================== -->
+<div id="gimmick-bar">
+  <span>⚠ Limited gimmicks. Act before supplies run out.</span>
+  <span class="clock" id="clock">00:09</span>
+  <span class="stock" id="stock">Gimmicks remaining: 4</span>
+</div>
+
+<!-- =================== HERO =================== -->
+<header class="wrap">
+  <div class="est">Est. 1693 · Re-est. 2093 · Mississippi</div>
+  <h1 class="logo neon-pink flicker">CAPICAPI</h1>
+  <p class="tagline">Comedian. <b>6'3"</b>. Allegedly. Wanted in several parishes for crimes against the bit.</p>
+
+  <div class="mug-grid">
+    <div class="mugshot" id="mugshot">
+      <div class="lines" id="lines"></div>
+      <!-- Drop a transparent cut-out PNG of Capi at public/assets/capi.png and it replaces the placeholder automatically. -->
+      <img id="capi-photo" src="assets/capi.png" alt="CapiCapi, photographed against his will" hidden>
+      <div class="placeholder" id="photo-placeholder">
+        <big>Capi</big>
+        goes here<br><small>(cut-out PNG → assets/capi.png)</small>
+      </div>
+      <div class="placard">CAPICAPI<br>MS DEPT. OF COMEDY<br>CASE Nº 1693-B</div>
+    </div>
+
+    <div class="charges frame">
+      <h3>Charges</h3>
+      <ul>
+        <li>Too many gimmicks, first degree.</li>
+        <li>Wearing an eye patch over a perfectly good eye.</li>
+        <li>Making a balloon sword at a five-year-old's party and calling it "foreshadowing."</li>
+        <li>Claiming to be 6'3" in a building that has a ruler on the wall.</li>
+        <li>Being funny in a dry county.</li>
+      </ul>
+      <p style="text-align:center;margin-top:24px"><button class="btn huge" data-book>Book Capi</button></p>
+      <p style="text-align:center;font-size:14px;color:#998;margin-top:8px;font-style:italic">Casinos. Private parties. Corporate events that have given up.</p>
+    </div>
+  </div>
+</header>
+
+<!-- =================== CANCELLED SHOW =================== -->
+<section>
+  <div class="wrap">
+    <h2 class="neon-cyan">Upcoming Shows</h2>
+    <p class="sub">There is one. Sort of.</p>
+    <div class="flyer">
+      <div class="venue">The Grand Ole Grudge · Nashville, TN · 1,800 seats</div>
+      <div class="head neon-pink">CAPICAPI</div>
+      <div class="show">An Evening of Regret<br>&amp; Light Witchcraft</div>
+      <div class="meta">Saturday · <span>Doors 7PM</span> · Show whenever he finds his other shoe</div>
+      <div class="meta">Tickets <span>$45</span> · Wigs <span>Mandatory</span> · Two-drink minimum, ten-drink suggestion</div>
+      <div class="fine">Featuring a 40-minute set and a 3-hour Q&amp;A nobody asked for.</div>
+      <div class="stamp">CANCELED</div>
+    </div>
+    <p class="cancel-note">Reason for cancellation: <i>"We watched the tape."</i><br>Refunds will be issued in thoughts and prayers.</p>
+  </div>
+</section>
+
+<!-- =================== MERCH =================== -->
+<section id="merch">
+  <div class="wrap">
+    <h2 class="neon-pink">The Merchandise</h2>
+    <p class="sub">Garments for people who have made peace with it.</p>
+    <div class="merch">
+
+      <div class="item">
+        <div class="garment"><div class="shirt"><div class="print">I've grown.<br>I disassociate more.</div></div></div>
+        <h4>The Growth Tee</h4>
+        <p>For when your therapist says "progress" and you say "I wasn't here for that."</p>
+        <div class="price"><s>$400</s>$28</div>
+        <div class="buyrow"><select aria-label="Size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option></select><button class="btn" data-buy="Growth Tee — I've grown. I disassociate more.">Buy</button></div>
+      </div>
+
+      <div class="item">
+        <div class="garment"><div class="shirt white"><div class="print">You're 70% water<br>and 100% fucked.</div></div></div>
+        <h4>The Hydration Tee</h4>
+        <p>Medically accurate. Spiritually accurate. Washes cold. Like you.</p>
+        <div class="price"><s>$70</s>$28</div>
+        <div class="buyrow"><select aria-label="Size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option></select><button class="btn" data-buy="Hydration Tee — You're 70% water and 100% fucked.">Buy</button></div>
+      </div>
+
+      <div class="item">
+        <div class="garment"><div class="shirt hood"><div class="print">My other hoodie is a<br><span class="script">Maison de Perruque</span></div></div></div>
+        <h4>The Other Hoodie</h4>
+        <p>Black hoodie. Tells everyone you own a $1,693 hoodie. You do not. Nobody does.</p>
+        <div class="price">$64</div>
+        <div class="buyrow"><select aria-label="Size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option></select><button class="btn" data-buy="Other Hoodie — My other hoodie is a Maison de Perruque">Buy</button></div>
+      </div>
+
+      <div class="item">
+        <div class="garment"><div class="shirt hood"><div class="print script" style="font-size:24px">MdP</div></div></div>
+        <h4>Maison de Perruque Hoodie</h4>
+        <p>It's a black hoodie. It has three letters on it. The wig is sold separately. The wig is also $1,693.</p>
+        <div class="price">$1,693.00</div>
+        <div class="buyrow"><select aria-label="Size"><option>One size</option><option>One size, but sadder</option></select><button class="btn" data-buy="Maison de Perruque Hoodie ($1,693)">Buy</button></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================== THE BRAND =================== -->
+<section>
+  <div class="wrap">
+    <div class="frame maison">
+      <!-- neon line-art: a 17th-century gentleman in a powdered wig and a future visor -->
+      <svg viewBox="0 0 200 240" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" aria-label="A Maison de Perruque gentleman">
+        <g stroke="#ff2bd6">
+          <circle cx="62" cy="62" r="20"/><circle cx="100" cy="44" r="24"/><circle cx="138" cy="62" r="20"/>
+          <circle cx="50" cy="98" r="18"/><circle cx="150" cy="98" r="18"/>
+          <circle cx="46" cy="134" r="17"/><circle cx="154" cy="134" r="17"/>
+          <circle cx="52" cy="168" r="15"/><circle cx="148" cy="168" r="15"/>
+        </g>
+        <ellipse cx="100" cy="110" rx="36" ry="46"/>
+        <rect x="68" y="94" width="64" height="16" rx="4" stroke="#c6ff00"/>
+        <line x1="68" y1="102" x2="132" y2="102" stroke="#c6ff00" stroke-width="1.5"/>
+        <path d="M90 136 q10 6 20 0"/>
+        <path d="M82 120 q-6 -4 -10 2 M118 120 q6 -4 10 2" stroke-width="2"/>
+        <path d="M60 236 L70 172 Q100 160 130 172 L140 236"/>
+        <path d="M84 168 q16 22 32 0 M88 176 q12 16 24 0" stroke="#d9b45a"/>
+      </svg>
+      <div>
+        <h3>Maison de Perruque</h3>
+        <div class="motto">House of the Wig · Paris 1693 · Neo-Paris 2093</div>
+        <p>A luxury house founded by a man who was refused entry to Versailles and decided to get even through pricing. Each garment is hand-stitched by a powdered artisan in a neon atelier lit entirely by the guilt of its customers.</p>
+        <p style="margin-top:12px">Every hoodie is black. It has always been black. The color is called <i>Vide Noble</i> and it costs extra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== EXHIBITS =================== -->
+<section>
+  <div class="wrap">
+    <h2 class="neon-cyan">Evidence</h2>
+    <p class="sub">Submitted to the court without comment.</p>
+    <div class="exhibits">
+      <div class="exhibit">
+        <video src="assets/exhibit-a.mp4" poster="assets/exhibit-a-poster.jpg" autoplay muted loop playsinline></video>
+        <div class="cap">EXHIBIT A: Children's birthday party.<br><span>Booked once. The balloon was not a sword. The children disagree.</span></div>
+      </div>
+      <div class="exhibit">
+        <img src="assets/exhibit-b.jpg" alt="Capi in a naval officer's coat and eye patch">
+        <div class="cap">EXHIBIT B: Official portrait.<br><span>The eye is fine. The eye has simply seen enough.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FACTS =================== -->
+<section>
+  <div class="wrap">
+    <h2 class="neon-pink">Verified Facts</h2>
+    <p class="sub">Verified by Capi.</p>
+    <ul class="facts frame">
+      <li>Capi is 6'3" in heels he refuses to discuss.</li>
+      <li>He has been banned from three Renaissance fairs and one regular fair.</li>
+      <li>In 1693 he was accused of witchcraft. He had not been born yet. The charges stuck.</li>
+      <li>He once opened for a band that never showed up. He also closed for them.</li>
+      <li>His comedy is 70% water.</li>
+      <li>He is legally allowed within 500 feet of a children's birthday party. Exactly 500.</li>
+      <li>He performs every set like it's his last, because the venue keeps telling him it is.</li>
+      <li>His LinkedIn lists "Gimmicks" as a core skill. It has 40 endorsements from the same man.</li>
+      <li>He owns 11 wigs and no comb. "The comb is a crutch."</li>
+      <li>Fan mail is read once, laminated, and fed to the wig.</li>
+      <li>He believes the moon landing was real but the moon is not.</li>
+      <li>This website has been certified safe by a man named Gerald who was standing near it.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =================== BOOK =================== -->
+<section id="book">
+  <div class="wrap book">
+    <h2 class="neon-cyan">Book CapiCapi</h2>
+    <p>Casinos, private parties, corporate retreats and any room with a microphone and low expectations. He arrives on time, mostly in this century.</p>
+    <button class="btn huge" data-book>Book Him Before It's Too Late</button>
+  </div>
+</section>
+
+<footer>
+  © 1693–2093 CapiCapi. All rights reserved. Some rights regretted.<br>
+  No pop-ups were harmed. Several were dismissed.
+</footer>
+
+<!-- =================== BOOKING MODAL =================== -->
+<div class="modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+  <div class="frame">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h3 id="bm-title">Summon the Comedian</h3>
+    <form id="book-form">
+      <label for="b-name">Your name (or title, if you're a duke)</label>
+      <input id="b-name" required>
+      <label for="b-type">Type of event</label>
+      <select id="b-type">
+        <option>Casino</option><option>Private party</option><option>Corporate event</option>
+        <option>Comedy club / showcase</option><option>Festival</option>
+        <option>Children's birthday (please reconsider)</option><option>Exorcism</option>
+      </select>
+      <label for="b-date">Date</label>
+      <input id="b-date" type="date">
+      <label for="b-city">City</label>
+      <input id="b-city">
+      <label for="b-msg">Anything else he should know</label>
+      <textarea id="b-msg" rows="3" placeholder="Budget, crowd size, number of wigs on site"></textarea>
+      <button class="btn" type="submit">Send the Raven</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ======== EDIT THIS ======== */
+const CONFIG = {
+  bookingEmail: "YOUR-EMAIL@example.com",   // <- put your real booking email here
+  gimmickSeconds: 9                          // countdown length; loops forever
+};
+
+/* ---------- popup storm ---------- */
+const POPS = [
+  ["PLAGUE.EXE","Your computer has contracted the plague. Leeches have been dispatched.","☠"],
+  ["Ye Olde Firewall 1693","47 witches detected in your browser cache.","🔥"],
+  ["CONGRATULATIONS!!!","You are the 1,000,000th peasant! Claim your free goat.","🐐"],
+  ["SYSTEM WARNING","Your wig has 4 viruses.","⚠"],
+  ["Download More RAM","Not memory. An actual ram. He's on his way.","🐏"],
+  ["HOT SINGLE MONKS","in your parish want to sit quietly with you.","✝"],
+  ["Error 1693","Too many gimmicks. Gimmick overflow.","✖"],
+  ["Royal Notice","Your browser history has been read aloud to the King. He had questions.","👑"],
+  ["Possession Detected","A spirit is using 98% of your CPU. It is mining dread.","👻"],
+  ["Low Powder Warning","Wig powder at 3%. Please do not perspire.","⚠"],
+  ["Witch Trial Reminder","Your trial is at 3:15pm. Please bring a duck.","🦆"],
+  ["Capi Detected","A comedian has been found on this device. Do not make eye contact. He only has one.","👁"],
+  ["Firmware Update","Updating your soul to version 2093. Do not turn off your soul.","⟳"],
+  ["SCURVY ALERT","Your device is 0% citrus. This is how it starts.","🍋"],
+  ["Click Here To Win","A tricorn hat. It's already on your head. Look up.","🎩"]
+];
+const storm = document.getElementById("storm");
+const allclear = document.getElementById("allclear");
+function rand(a,b){return Math.random()*(b-a)+a}
+POPS.forEach((p,i)=>{
+  setTimeout(()=>{
+    const d=document.createElement("div");
+    d.className="pop";
+    d.style.left=rand(0,Math.max(10,innerWidth-340))+"px";
+    d.style.top=rand(0,Math.max(10,innerHeight-190))+"px";
+    d.innerHTML=`<div class="tb"><span>${p[0]}</span><b>✕</b></div><div class="bd"><span class="ic">${p[2]}</span><span>${p[1]}</span></div><div class="bts"><span>OK</span><span>Also OK</span></div>`;
+    storm.appendChild(d);
+  }, i*65);
+});
+setTimeout(()=>{
+  storm.querySelectorAll(".pop").forEach((el,i)=>setTimeout(()=>el.classList.add("out"),i*25));
+  setTimeout(()=>{storm.classList.add("gone");allclear.classList.add("open");document.getElementById("enter").focus();},650);
+}, 1900);
+document.getElementById("enter").addEventListener("click",()=>{allclear.classList.remove("open");document.body.classList.remove("locked")});
+
+/* ---------- mugshot height lines (4'6" to 6'6"), with the 6'3" claim ---------- */
+(function(){
+  const box=document.getElementById("lines");
+  const lo=54, hi=78, claim=75;               // inches
+  for(let inch=lo; inch<=hi; inch++){
+    const top=((hi-inch)/(hi-lo))*94+3;       // % from top
+    const line=document.createElement("div");
+    const major=inch%2===0, isClaim=inch===claim;
+    line.className="line"+(major||isClaim?"":" minor")+(isClaim?" claim":"");
+    line.style.top=top+"%";
+    box.appendChild(line);
+    if(major||isClaim){
+      const l=document.createElement("div");
+      l.className="lbl"+(isClaim?" claim":"");
+      l.style.top=top+"%";
+      l.textContent=Math.floor(inch/12)+"'"+(inch%12)+'"';
+      box.appendChild(l);
+    }
+    if(isClaim){
+      const t=document.createElement("div");
+      t.className="claimtag";t.style.top=top+"%";t.textContent="CLAIMED";
+      box.appendChild(t);
+    }
+  }
+  const img=document.getElementById("capi-photo"), ph=document.getElementById("photo-placeholder");
+  img.addEventListener("load",()=>{img.hidden=false;ph.style.display="none"});
+  if(img.complete && img.naturalWidth){img.hidden=false;ph.style.display="none"}
+})();
+
+/* ---------- gimmick countdown (short, loops) ---------- */
+(function(){
+  const bar=document.getElementById("gimmick-bar"), clock=document.getElementById("clock"), stock=document.getElementById("stock");
+  let t=CONFIG.gimmickSeconds, left=4;
+  setInterval(()=>{
+    t--;
+    if(t%2===0 && left>1) left--;
+    if(t<=0){
+      bar.classList.add("restock");
+      clock.textContent="00:00";
+      stock.textContent="Supplies have run out. Supplies have been restocked. They always are.";
+      setTimeout(()=>{bar.classList.remove("restock");t=CONFIG.gimmickSeconds;left=4;render()},1600);
+      return;
+    }
+    render();
+  },1000);
+  function render(){clock.textContent="00:"+String(t).padStart(2,"0");stock.textContent="Gimmicks remaining: "+left}
+})();
+
+/* ---------- booking + buying ---------- */
+const modal=document.getElementById("book-modal");
+document.querySelectorAll("[data-book]").forEach(b=>b.addEventListener("click",()=>{modal.classList.add("open");document.getElementById("b-name").focus()}));
+modal.addEventListener("click",e=>{if(e.target===modal||e.target.hasAttribute("data-close"))modal.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open")});
+document.getElementById("book-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const body=`Name: ${v("b-name")}\nEvent: ${v("b-type")}\nDate: ${v("b-date")}\nCity: ${v("b-city")}\n\n${v("b-msg")}`;
+  location.href=`mailto:${CONFIG.bookingEmail}?subject=${encodeURIComponent("Booking request: CapiCapi")}&body=${encodeURIComponent(body)}`;
+  modal.classList.remove("open");
+  toast("The raven has been sent. Ravens are slow.");
+});
+const toastEl=document.getElementById("toast");let tt;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("show"),3200)}
+const QUIPS=["Excellent choice. Nobody has ever made it.","Added to cart. The cart is a wheelbarrow.","Wise. Garments are 0% gimmick by weight.","He will be informed. He will not react."];
+document.querySelectorAll("[data-buy]").forEach(b=>b.addEventListener("click",()=>{
+  const size=b.parentElement.querySelector("select").value;
+  toast(QUIPS[Math.floor(Math.random()*QUIPS.length)]);
+  setTimeout(()=>{location.href=`mailto:${CONFIG.bookingEmail}?subject=${encodeURIComponent("Merch order: "+b.dataset.buy)}&body=${encodeURIComponent("I want: "+b.dataset.buy+"\nSize: "+size+"\nShip to:\n")}`},900);
+}));
+</script>
+</body>
+</html>
